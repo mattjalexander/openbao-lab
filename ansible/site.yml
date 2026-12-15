@@ -50,21 +50,3 @@
   handlers:
     - name: restart sshd
       ansible.builtin.service: { name: ssh, state: restarted }
-
-- name: Common prep on all nodes
-  hosts: k8s_cluster
-  roles: [common]
-
-- name: Initialize control plane
-  hosts: control_plane
-  roles: [control_plane]
-
-- name: Join workers
-  hosts: workers
-  roles: [worker]
-
-- name: Flux bootstrap
-  hosts: control_plane
-  roles: [flux_bootstrap]
-  run_once: true
-  become: true

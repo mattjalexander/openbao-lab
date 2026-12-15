@@ -2,19 +2,17 @@ locals {
   # One place to size/place every node. Edit here, re-apply — RAM/cores change in place,
   # disk grows only (never shrink). memory is MiB. Templates: 9000 on alpharius, 9001 on omegon.
   nodes = {
-    "k8s-cp-1" = { vmid = 110, node = "alpharius", template = 9000, role = "control-plane", cores = 4, memory = 8192, disk = 40, ip = "192.168.3.110" }
-    "k8s-w-1"  = { vmid = 111, node = "alpharius", template = 9000, role = "worker", cores = 4, memory = 12288, disk = 60, ip = "192.168.3.111" }
-    "k8s-w-2"  = { vmid = 112, node = "omegon", template = 9001, role = "worker", cores = 4, memory = 12288, disk = 60, ip = "192.168.3.112" }
+    "buns-1" = { vmid = 330, node = "alpharius", template = 9000, role = "buns", cores = 2, memory = 2048, disk = 16, ip = "192.168.3.30" }
   }
 }
 
-resource "proxmox_virtual_environment_vm" "k8s" {
+resource "proxmox_virtual_environment_vm" "buns" {
   for_each = local.nodes
 
   name      = each.key
   node_name = each.value.node
   vm_id     = each.value.vmid
-  tags      = ["k8s", each.value.role, "terraform"]
+  tags      = ["buns", each.value.role, "terraform"]
   on_boot   = true
 
   clone {
