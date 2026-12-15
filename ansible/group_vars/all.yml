@@ -1,4 +1,1 @@
 ---
-github_owner:         "mattjalexander"
-sops_age_recipient:   "age1n3may8gdf6y0ztlm2yah5g35w6p86c5fec30h4h7y3vaxxe2vets90sucm"
-allow_fresh_ca:       false                                        # safety: minting a NEW cluster CA requires -e allow_fresh_ca=true (first bootstrap only)
