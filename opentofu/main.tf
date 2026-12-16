@@ -12,7 +12,7 @@ resource "proxmox_virtual_environment_vm" "buns" {
   name      = each.key
   node_name = each.value.node
   vm_id     = each.value.vmid
-  tags      = ["buns", each.value.role, "terraform"]
+  tags      = ["buns", each.value.role, "tofu"]
   on_boot   = true
 
   clone {
